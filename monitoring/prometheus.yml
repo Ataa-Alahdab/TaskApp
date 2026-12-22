@@ -1,0 +1,15 @@
+# Prometheus configuration for the Daily Task Manager demo.
+# Tells Prometheus where to scrape metrics from and how often.
+
+global:
+  scrape_interval: 5s        # how often to scrape targets (kept short so the
+                              # dashboard updates quickly during a live demo)
+  evaluation_interval: 5s    # how often to evaluate alerting rules
+
+scrape_configs:
+  - job_name: "taskapp"
+    static_configs:
+      # "app" is the docker-compose service name for our Flask application.
+      # Prometheus resolves it via Docker's internal DNS.
+      - targets: ["app:5000"]
+    metrics_path: /metrics
